@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hwa-inance | Premium Financial Insight</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- SPLASH SCREEN -->
+        <section id="splash-screen" class="splash-screen">
+            <div class="splash-content">
+                <img src="logo.png" alt="Hanwha Logo" class="splash-logo">
+                <h1 class="splash-title">Hwa-inance</h1>
+                <p class="splash-subtitle">당신의 맞춤형 재무 도우미</p>
+
+                <!-- Start Button -->
+                <button id="start-btn" class="splash-button">시작하기</button>
+            </div>
+        </section>
+
+        <!-- Navigation / Header -->
+        <header class="main-header">
+            <div class="logo">Hwa-inance</div>
+            <div class="user-profile">
+                <div class="user-avatar">T</div>
+            </div>
+        </header>
+
+        <!-- Main Content Area with Transitions -->
+        <main id="main-content">
+            <!-- PAGE 1: HOME (Monthly Report) -->
+            <section id="home-page" class="page active">
+                <div class="page-header">
+                    <h1>2026년 1월 리포트</h1>
+                    <p class="subtitle">월별 현금흐름 분석</p>
+                </div>
+
+                <div class="data-summary-card glass-card">
+                    <div class="icon-box warning">
+                        <ion-icon name="alert-circle-outline"></ion-icon>
+                    </div>
+                    <div class="summary-text">
+                        <h3>고정비 비중이 <span class="accent-text">5% 증가</span>하여<br>잉여자금이 줄었습니다.</h3>
+                    </div>
+                </div>
+
+                <div class="chart-container glass-card">
+                    <h2>현금 흐름 분석표</h2>
+                    <div id="waterfall-chart" class="waterfall-chart">
+                        <!-- Chart bars injected by JS -->
+                    </div>
+                </div>
+
+                <div class="drill-down-section">
+                    <div class="section-title">
+                        <h3>지출 상세 분석</h3>
+                        <span class="badge">Live</span>
+                    </div>
+                    <ul id="expense-list" class="expense-list">
+                        <!-- List items injected by JS -->
+                    </ul>
+                </div>
+
+                <button id="analyze-trigger" class="floating-action-btn">
+                    <ion-icon name="analytics-outline"></ion-icon>
+                    <span class="label">AI와 분석하기</span>
+                </button>
+            </section>
+
+            <!-- PAGE 2: CHAT (Contextual Analysis) -->
+            <section id="chat-page" class="page hidden">
+                <div class="chat-header">
+                    <button class="back-btn" data-target="home-page">
+                        <ion-icon name="chevron-back-outline"></ion-icon>
+                    </button>
+                    <h2>Hwa-inance AI</h2>
+                </div>
+
+                <div class="chat-viewport" id="chat-viewport">
+                    <div class="chat-message bot">
+                        <div class="message-content">
+                            안녕하세요. 1월 리포트를 분석해 드릴까요?<br>
+                            궁금한 점을 선택하거나 물어봐주세요.
+                        </div>
+                    </div>
+                    <!-- Messages injected by JS -->
+                </div>
+
+                <div class="chat-input-area glass-card">
+                    <div class="suggestion-chips" id="suggestion-chips">
+                        <!-- Chips injected by JS -->
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="text" id="chat-input" placeholder="질문을 입력하세요...">
+                        <button id="send-btn">
+                            <ion-icon name="send"></ion-icon>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 3: ACTION (Execution) -->
+            <section id="action-page" class="page hidden">
+                <div class="action-header">
+                    <button class="back-btn" data-target="chat-page">
+                        <ion-icon name="chevron-back-outline"></ion-icon>
+                    </button>
+                    <h2>자금 실행 및 추천</h2>
+                </div>
+
+                <div class="diagnosis-card glass-card">
+                    <h3>이번 달 잉여자금 <span class="highlight-surplus">0원</span>의<br>활용 목적은 무엇인가요?</h3>
+                    <div class="radio-group" id="purpose-radios">
+                        <label class="radio-box">
+                            <input type="radio" name="fund-purpose" value="short">
+                            <span class="radio-content">
+                                <span class="title">단기 여유 자금</span>
+                                <span class="desc">유동성 중시 (3~6개월)</span>
+                            </span>
+                        </label>
+                        <label class="radio-box">
+                            <input type="radio" name="fund-purpose" value="mid">
+                            <span class="radio-content">
+                                <span class="title">중장기 목표 자금</span>
+                                <span class="desc">수익성 중시 (1년 이상)</span>
+                            </span>
+                        </label>
+                        <label class="radio-box">
+                            <input type="radio" name="fund-purpose" value="debt">
+                            <span class="radio-content">
+                                <span class="title">부채 상환 우선</span>
+                                <span class="desc">이자 비용 절감</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="recommendation-section" class="hidden">
+                    <div class="suggestion-banner glass-card">
+                        <p id="suggestion-text">분석 중...</p>
+                    </div>
+
+                    <div class="product-list" id="product-list">
+                        <!-- Products injected by JS -->
+                    </div>
+
+                    <div class="control-panel glass-card">
+                        <label>위험 감수 레벨 <span id="risk-score">60</span></label>
+                        <input type="range" id="risk-slider" min="0" max="100" value="60">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
